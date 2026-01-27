@@ -1,0 +1,49 @@
+package com.itheima.controller;
+
+
+import com.itheima.pojo.Clazz;
+import com.itheima.pojo.ClazzQueryParam;
+import com.itheima.pojo.PageResult;
+import com.itheima.pojo.Result;
+import com.itheima.service.ClazzService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+
+@Slf4j
+@RestController
+@RequestMapping("/clazzs")
+public class ClazzController {//班级信息控制器
+    @Autowired
+    private ClazzService clazzService;
+    //添加班级信息的接口开发
+    @PostMapping
+    public Result add(@RequestBody Clazz clazz){
+        log.info("添加班级信息" + clazz);
+        clazzService.add(clazz);
+        return Result.success();
+    }
+
+    //查询所有班级信息的接口开发
+    @GetMapping("/list")
+    public Result list(ClazzQueryParam clazzQueryParam){
+        log.info("查询所有班级信息");
+        List<Clazz> clazzList = clazzService.page(clazzQueryParam).getRows();
+        return Result.success(clazzList);
+    }
+
+
+    //班级分页查询的接口开发
+    @GetMapping
+    public Result page(ClazzQueryParam clazzQueryParam){
+
+        log.info("查询班级信息：" + clazzQueryParam);
+        PageResult<Clazz> pageResult = clazzService.page(clazzQueryParam);
+        return Result.success(pageResult);
+    }
+
+}

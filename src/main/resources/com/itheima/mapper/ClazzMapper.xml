@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itheima.mapper.ClazzMapper">
+
+    <insert id="add">
+            INSERT INTO clazz (name,room,begin_date,end_date,master_id,subject,create_time,update_time)
+            VALUES (#{name},#{room},#{beginDate},#{endDate},#{masterId},#{subject},#{createTime},#{updateTime});
+    </insert>
+
+
+    <select id="page" resultType="com.itheima.pojo.Clazz">
+        -- 查询班级的信息, 以及班主任姓名
+        select c.*, e.name as master_name,
+            CASE
+            WHEN NOW() &lt; c.begin_date THEN '未开课'
+            WHEN NOW() &gt; c.end_date THEN '已结课'
+            ELSE '在读'
+            END AS status
+        from clazz c left join emp e on c.master_id = e.id
+        <where>
+            <if  test="name != null and name!='' " >
+                c.name like concat('%',#{name},'%')
+            </if>
+            <if test="begin != null and end != null">
+                and   c.end_date between #{begin} and #{end}
+            </if>
+        </where> order by c.update_time desc
+    </select>
+</mapper>

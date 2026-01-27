@@ -1,0 +1,24 @@
+
+#配置数据库连接信息
+
+spring:
+  application:
+    name: tilas-web-management
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/tilas
+    driver-class-name: com.mysql.jdbc.Driver
+    username: root
+    password: 20041009
+
+
+mybatis:
+  configuration:
+      log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+      map-underscore-to-camel-case: true
+
+aliyun:
+  oss:
+    endpoint: "https://oss-cn-shenzhen.aliyuncs.com"
+    bucketName: "java-ai-lyy"
+    region: "cn-shenzhen"
