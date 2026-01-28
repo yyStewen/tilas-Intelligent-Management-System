@@ -12,4 +12,12 @@ public interface ClazzService {
 
 
     PageResult<Clazz> page(ClazzQueryParam clazzQueryParam);
+
+    void deleteClazz(Integer id);
+
+    Clazz findClazzById(Integer id);
+
+    void updateClazz(Clazz clazz);
+
+    List<Clazz> list(ClazzQueryParam clazzQueryParam);
 }

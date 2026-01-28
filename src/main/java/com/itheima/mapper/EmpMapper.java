@@ -3,12 +3,14 @@ package com.itheima.mapper;
 import com.itheima.pojo.Emp;
 import com.itheima.pojo.EmpQueryParam;
 import com.itheima.pojo.PageResult;
+import org.apache.ibatis.annotations.MapKey;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 
 //管理员工信息
 @Mapper
@@ -33,4 +35,16 @@ public interface EmpMapper {
 
     //@Options(useGeneratedKeys = true,keyProperty = "id")//主键返回，获取生成的主键值
     void insert(Emp emp);
+
+    void deleteByIds(List<Integer> ids);
+
+    Emp getById(Integer id);
+
+    void updateById(Emp emp);
+
+    @MapKey("pos")
+    List<Map<String, Object>> countEmpJobData();
+
+    @MapKey("name")
+    List<Map> countEmpGenderData();
 }

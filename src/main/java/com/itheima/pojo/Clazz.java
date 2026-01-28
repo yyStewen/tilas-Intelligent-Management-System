@@ -27,16 +27,16 @@ public class Clazz {
     //字符串表示开班状态，未开班，已开班，已结课
     private String status;
 
-    public void judgeStatus() {
-        if(beginDate == null || endDate == null){
-            status= "未开班";
-        }
-        else if(LocalDate.now().isBefore(beginDate)){
-            status= "未开班";
-        }
-        else if(LocalDate.now().isAfter(endDate)){
-            status= "已结课";
-        }
-        else status= "已开班";
-    }
+//    public void judgeStatus() {
+//        if(beginDate == null || endDate == null){
+//            status= "未开班";
+//        }
+//        else if(LocalDate.now().isBefore(beginDate)){
+//            status= "未开班";
+//        }
+//        else if(LocalDate.now().isAfter(endDate)){
+//            status= "已结课";
+//        }
+//        else status= "已开班";
+//    }
 }

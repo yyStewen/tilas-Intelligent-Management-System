@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
+import java.util.List;
 
 
 //员工管理的Controller
@@ -56,7 +57,37 @@ public class EmpController {
     @GetMapping("/list")
     public Result list(EmpQueryParam empQueryParam) {
         log.info("查询全部员工数据");
-        PageResult<Emp> pageResult = empService.page(empQueryParam);
-        return Result.success(pageResult.getRows());
+
+        return Result.success(empService.list(empQueryParam));
     }
+
+    //删除员工
+    @DeleteMapping
+    public Result delete(@RequestParam List<Integer> ids){
+        log.info("根据id批量删除员工:{} ", ids);
+        empService.deleteByIds(ids);
+        return Result.success();
+    }
+
+    //查询回显
+    /**
+     * 查询回显
+     */
+    @GetMapping("/{id}")
+    public Result getInfo(@PathVariable Integer id){
+        log.info("根据id查询员工的详细信息");
+        Emp emp  = empService.getInfo(id);
+        return Result.success(emp);
+    }
+
+    /**
+     * 更新员工信息
+     */
+    @PutMapping
+    public Result update(@RequestBody Emp emp){
+        log.info("修改员工信息, {}", emp);
+        empService.update(emp);
+        return Result.success();
+    }
+
 }

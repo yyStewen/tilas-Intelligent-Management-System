@@ -36,7 +36,7 @@ public class ClazzServiceImpl implements ClazzService {
         PageHelper.startPage(clazzQueryParam.getPage(), clazzQueryParam.getPageSize());
 
         //执行查询
-        Page<Clazz> clazzPage = clazzMapper.page(clazzQueryParam);
+        Page<Clazz> clazzPage = clazzMapper.list(clazzQueryParam);
 
 
         //确定开班状态
@@ -46,5 +46,26 @@ public class ClazzServiceImpl implements ClazzService {
 //        }
         //封装返回结果
         return new PageResult<>(clazzPage.getTotal(), clazzPage.getResult());
+    }
+
+    @Override
+    public void deleteClazz(Integer id) {
+        clazzMapper.deleteClazz(id);
+    }
+
+    @Override
+    public Clazz findClazzById(Integer id) {
+        return clazzMapper.findClazzById(id);
+    }
+
+    @Override
+    public void updateClazz(Clazz clazz) {
+        clazz.setUpdateTime(LocalDateTime.now());
+        clazzMapper.updateClazz(clazz);
+    }
+
+    @Override
+    public List<Clazz> list(ClazzQueryParam clazzQueryParam) {
+        return clazzMapper.list(clazzQueryParam);
     }
 }

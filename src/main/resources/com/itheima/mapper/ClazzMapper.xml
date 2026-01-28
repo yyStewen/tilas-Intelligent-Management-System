@@ -6,11 +6,19 @@
 
     <insert id="add">
             INSERT INTO clazz (name,room,begin_date,end_date,master_id,subject,create_time,update_time)
-            VALUES (#{name},#{room},#{beginDate},#{endDate},#{masterId},#{subject},#{createTime},#{updateTime});
+            VALUES (#{name},#{room},#{beginDate},#{endDate},#{masterId},#{subject},#{createTime},#{updateTime})
     </insert>
+    <update id="updateClazz">
+        update clazz set name=#{name},room=#{room},begin_date=#{beginDate},end_date=#{endDate},master_id=#{masterId},subject=#{subject},update_time=#{updateTime}
+        where id=#{id}
+    </update>
+
+    <delete id="deleteClazz">
+        delete from clazz where id=#{id}
+    </delete>
 
 
-    <select id="page" resultType="com.itheima.pojo.Clazz">
+    <select id="list" resultType="com.itheima.pojo.Clazz">
         -- 查询班级的信息, 以及班主任姓名
         select c.*, e.name as master_name,
             CASE
@@ -28,4 +36,9 @@
             </if>
         </where> order by c.update_time desc
     </select>
+
+    <select id="findClazzById">
+        select * from clazz where id=#{id}
+    </select>
 </mapper>
+

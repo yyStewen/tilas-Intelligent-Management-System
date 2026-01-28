@@ -32,7 +32,7 @@ public class ClazzController {//班级信息控制器
     @GetMapping("/list")
     public Result list(ClazzQueryParam clazzQueryParam){
         log.info("查询所有班级信息");
-        List<Clazz> clazzList = clazzService.page(clazzQueryParam).getRows();
+        List<Clazz> clazzList = clazzService.list(clazzQueryParam);
         return Result.success(clazzList);
     }
 
@@ -46,4 +46,28 @@ public class ClazzController {//班级信息控制器
         return Result.success(pageResult);
     }
 
+
+    //班级删除的接口开发
+    @DeleteMapping("/{id}")
+    public Result deleteClazz(@PathVariable Integer id){
+        log.info("删除班级，被删除的班级id：{}",id);
+        clazzService.deleteClazz(id);
+        return Result.success();
+    }
+
+    //实现查询回显，根据id查询对应班级。
+    @GetMapping("/{id}")
+    public Result findClazzById(@PathVariable Integer id){
+        log.info("查找id为:{}的对应班级",id);
+        Clazz clazz = clazzService.findClazzById(id);
+        return Result.success(clazz);
+    }
+
+    //修改班级的接口实现
+    @PutMapping
+    public Result updateClazz(@RequestBody Clazz clazz){
+        log.info("修改班级信息:{}",clazz);
+        clazzService.updateClazz(clazz);
+        return Result.success();
+    }
 }
