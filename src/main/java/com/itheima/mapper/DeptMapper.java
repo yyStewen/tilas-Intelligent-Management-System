@@ -29,4 +29,7 @@ public interface DeptMapper {
 
     @Update("update dept set name=#{name} , update_time = #{updateTime} where id=#{id} ")
     void updateById(Dept dept);
+
+    @Select("select if(count(*)=0 , false,true) from emp where dept_id= #{id}")
+    boolean hasEmp(Integer id);
 }

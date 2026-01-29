@@ -1,5 +1,6 @@
 package com.itheima.service.impl;
 
+import com.itheima.exception.definedExceptions.DeptHasEmpsException;
 import com.itheima.mapper.DeptMapper;
 import com.itheima.pojo.Dept;
 import com.itheima.service.DeptService;
@@ -21,6 +22,9 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public void delete(Integer id) {
+        if(deptMapper.hasEmp(id)){
+            throw new DeptHasEmpsException("对不起，当前部门下有员工，不能直接删除！");
+        }
         deptMapper.delete(id);
     }
 
@@ -42,4 +46,6 @@ public class DeptServiceImpl implements DeptService {
         dept.setUpdateTime(LocalDateTime.now());
         deptMapper.updateById(dept);
     }
+
+
 }

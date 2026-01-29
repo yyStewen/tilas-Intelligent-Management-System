@@ -1,5 +1,7 @@
 package com.itheima.exception;
 
+import com.itheima.exception.definedExceptions.ClazzHasStudentsException;
+import com.itheima.exception.definedExceptions.DeptHasEmpsException;
 import com.itheima.pojo.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DuplicateKeyException;
@@ -29,4 +31,20 @@ public class GlobalExceptionHandler {
 
 
     }
+
+    //接受自定义抛出异常。如果要删除的班级下关联的有学生，是不允许删除的，并提示错误信息："对不起, 该班级下有学生, 不能直接删除"。 (提示：可以通过自定义异常 + 全局异常处理器实现)
+    @ExceptionHandler
+    public Result handleClazzHasStudentsException(ClazzHasStudentsException e){
+        log.error("班级删除异常：{}", e.getMessage());
+        return Result.error(e.getMessage());  // 直接返回异常中的错误信息
+    }
+
+    //删除部门下有员工，不允许删除部门
+    @ExceptionHandler
+    public Result handleDeptHasEmpsException(DeptHasEmpsException e){
+        log.error("部门删除异常：{}", e.getMessage());
+        return Result.error(e.getMessage());  // 直接返回异常中的错误信息
+    }
+
+
 }

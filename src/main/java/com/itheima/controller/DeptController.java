@@ -1,5 +1,6 @@
 package com.itheima.controller;
 
+import com.itheima.exception.definedExceptions.DeptHasEmpsException;
 import com.itheima.pojo.Dept;
 import com.itheima.pojo.Result;
 import com.itheima.service.DeptService;
@@ -7,6 +8,7 @@ import lombok.extern.slf4j.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -27,6 +29,9 @@ public class DeptController {
         return Result.success(deptlist);
     }
 
+
+    //如果部门下有员工，则不允许删除该部门，并给前端提示错误信息：对不起，当前部门下有员工，不能直接删除！
+    @Transactional
     @RequestMapping (value="/depts", method = RequestMethod.DELETE)
     public Result delete(Integer id){
         //System.out.println("根据id删除部门数据："+id);

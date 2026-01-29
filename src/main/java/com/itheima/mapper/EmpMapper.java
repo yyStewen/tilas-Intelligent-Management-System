@@ -47,4 +47,5 @@ public interface EmpMapper {
 
     @MapKey("name")
     List<Map> countEmpGenderData();
+
 }

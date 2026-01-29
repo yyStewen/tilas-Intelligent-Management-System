@@ -40,5 +40,26 @@
     <select id="findClazzById">
         select * from clazz where id=#{id}
     </select>
+    <select id="hasStudents" resultType="java.lang.Boolean">
+        select if(count(*)=0,false,true) from student where clazz_id=#{id}
+    </select>
+    <select id="getStudentCountData" resultType="java.util.Map">
+        select c.name as clazz,count(s.id)  as total from student s right join clazz c on s.clazz_id = c.id
+        group by c.name
+    </select>
+    <select id="getStudentDegreeData" resultType="java.util.Map">
+        -- 统计学员的学历信息
+        -- 学历(1:初中,2:高中,3:大专,4:本科,5:硕士,6:博士)
+        select (
+            case
+                when s.degree = 1 then '初中'
+                when s.degree = 2 then '高中'
+                when s.degree = 3 then '大专'
+                when s.degree = 4 then '本科'
+                when s.degree = 5 then '硕士'
+                when s.degree = 6 then '博士'
+            end
+                   ) as name,count(*) as value from student s group by s.degree
+    </select>
 </mapper>
 
