@@ -7,6 +7,7 @@ import com.itheima.mapper.EmpMapper;
 import com.itheima.pojo.*;
 import com.itheima.service.EmpLogService;
 import com.itheima.service.EmpService;
+import com.itheima.utils.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,7 +15,10 @@ import org.springframework.util.CollectionUtils;
 
 import java.time.LocalDateTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 @Service
 public class EmpServiceImpl implements EmpService {
 
@@ -131,6 +135,20 @@ public PageResult<Emp> page(EmpQueryParam empQueryParam) {
     @Override
     public List<Emp> list(EmpQueryParam empQueryParam) {
         return empMapper.list(empQueryParam);
+    }
+
+    @Override
+    public LoginInfo login(Emp emp) {
+        Emp empLogin = empMapper.getUsernameAndPassword(emp);
+        if(empLogin != null){
+            Map<String, Object> claims = new HashMap<>();
+            claims.put("id", empLogin.getId());
+            claims.put("username", empLogin.getUsername());
+            String token = JwtUtils.generateToken(claims);
+            LoginInfo loginInfo = new LoginInfo(empLogin.getId(), empLogin.getUsername(), empLogin.getName(), token);
+            return loginInfo;
+        }
+        return null;
     }
 
 

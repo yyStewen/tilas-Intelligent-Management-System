@@ -115,4 +115,7 @@
             count(*) as value
         from emp group by gender ;
     </select>
+    <select id="getUsernameAndPassword" resultType="com.itheima.pojo.Emp">
+        select * from emp where username = #{username} and password = #{password}
+    </select>
 </mapper>

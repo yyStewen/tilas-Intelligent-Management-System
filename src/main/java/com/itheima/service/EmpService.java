@@ -1,9 +1,6 @@
 package com.itheima.service;
 
-import com.itheima.pojo.Emp;
-import com.itheima.pojo.EmpQueryParam;
-import com.itheima.pojo.PageResult;
-import com.itheima.pojo.Result;
+import com.itheima.pojo.*;
 
 import java.util.List;
 
@@ -26,4 +23,6 @@ public interface EmpService {
     void update(Emp emp);
 
     List<Emp> list(EmpQueryParam empQueryParam);
+
+    LoginInfo login(Emp emp);
 }

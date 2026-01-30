@@ -48,4 +48,5 @@ public interface EmpMapper {
     @MapKey("name")
     List<Map> countEmpGenderData();
 
+    Emp getUsernameAndPassword(Emp emp);
 }
