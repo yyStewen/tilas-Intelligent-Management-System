@@ -1,6 +1,7 @@
 package com.itheima.controller;
 
 
+import com.itheima.anno.LogOperation;
 import com.itheima.pojo.PageResult;
 import com.itheima.pojo.Result;
 import com.itheima.pojo.Student;
@@ -30,6 +31,7 @@ public class StudentController {
 
     //批量删除学员的接口
     @DeleteMapping("/{ids}")
+    @LogOperation
     public Result delete(@PathVariable List<Integer> ids){
         log.info("根据id批量删除学生:{} ", ids);
         studentService.deleteByIds(ids);
@@ -39,6 +41,7 @@ public class StudentController {
 
     //新增学员的接口
     @PostMapping
+    @LogOperation
     public Result save(@RequestBody Student student){
         log.info("新增学员:{} ", student);
         studentService.save(student);
@@ -55,6 +58,7 @@ public class StudentController {
 
     //修改学员信息接口
     @PutMapping
+    @LogOperation
     public Result update(@RequestBody Student student){
         log.info("修改学员信息:{} ", student);
         studentService.update(student);

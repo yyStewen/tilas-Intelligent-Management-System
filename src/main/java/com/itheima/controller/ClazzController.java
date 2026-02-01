@@ -1,6 +1,7 @@
 package com.itheima.controller;
 
 
+import com.itheima.anno.LogOperation;
 import com.itheima.pojo.Clazz;
 import com.itheima.pojo.ClazzQueryParam;
 import com.itheima.pojo.PageResult;
@@ -22,6 +23,7 @@ public class ClazzController {//班级信息控制器
     private ClazzService clazzService;
     //添加班级信息的接口开发
     @PostMapping
+    @LogOperation
     public Result add(@RequestBody Clazz clazz){
         log.info("添加班级信息" + clazz);
         clazzService.add(clazz);
@@ -49,6 +51,7 @@ public class ClazzController {//班级信息控制器
 
     //班级删除的接口开发
     @DeleteMapping("/{id}")
+    @LogOperation
     public Result deleteClazz(@PathVariable Integer id){
         log.info("删除班级，被删除的班级id：{}",id);
         clazzService.deleteClazz(id);
@@ -65,6 +68,7 @@ public class ClazzController {//班级信息控制器
 
     //修改班级的接口实现
     @PutMapping
+    @LogOperation
     public Result updateClazz(@RequestBody Clazz clazz){
         log.info("修改班级信息:{}",clazz);
         clazzService.updateClazz(clazz);

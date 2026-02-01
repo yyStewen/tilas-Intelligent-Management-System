@@ -1,5 +1,6 @@
 package com.itheima.filter;
 
+import com.itheima.utils.BaseContext;
 import com.itheima.utils.JwtUtils;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.*;
@@ -12,7 +13,7 @@ import java.io.IOException;
 
 
 @Slf4j
-//@WebFilter(urlPatterns = "/*")//拦截所有的请求
+@WebFilter(urlPatterns = "/*")//拦截所有的请求
 public class TokenFilter implements Filter {
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
@@ -37,16 +38,22 @@ public class TokenFilter implements Filter {
             } else {
                 //检测token是否正确
                 try{
-                    JwtUtils.parseToken(token);
+                    Claims claims = JwtUtils.parseToken(token);
+                    Integer empId = (Integer) claims.get("id");
+                    BaseContext.setCurrentId(empId);
+                    log.info("令牌正确");
+                    //放行
+                    filterChain.doFilter(request,response);
                 }catch(Exception e){
                     //响应错误,401状态码
                     log.info("令牌错误");
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 
+                }finally{//清空线程变量
+                    BaseContext.removeCurrentId();
                 }
-                //token正确，放行
-                log.info("令牌正确");
-                filterChain.doFilter(request,response);
+
+
             }
         }
     }

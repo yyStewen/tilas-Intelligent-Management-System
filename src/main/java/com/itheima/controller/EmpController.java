@@ -1,5 +1,6 @@
 package com.itheima.controller;
 
+import com.itheima.anno.LogOperation;
 import com.itheima.pojo.Emp;
 import com.itheima.pojo.EmpQueryParam;
 import com.itheima.pojo.PageResult;
@@ -47,6 +48,7 @@ public class EmpController {
     //新增员工
 
     @PostMapping
+    @LogOperation
     public Result save(@RequestBody Emp emp) {
         log.info("请求参数emp：{}",emp);
         empService.save(emp);
@@ -63,6 +65,7 @@ public class EmpController {
 
     //删除员工
     @DeleteMapping
+    @LogOperation
     public Result delete(@RequestParam List<Integer> ids){
         log.info("根据id批量删除员工:{} ", ids);
         empService.deleteByIds(ids);
@@ -83,7 +86,7 @@ public class EmpController {
     /**
      * 更新员工信息
      */
-    @PutMapping
+    @LogOperation
     public Result update(@RequestBody Emp emp){
         log.info("修改员工信息, {}", emp);
         empService.update(emp);
